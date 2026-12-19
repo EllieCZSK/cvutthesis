@@ -1,0 +1,4 @@
+headings_flag 1
+heading_prefix "\\section*\{"
+heading_suffix "\}"
+icu_locale "cs"

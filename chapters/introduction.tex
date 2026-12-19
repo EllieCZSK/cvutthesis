@@ -1,0 +1,76 @@
+\chapter{Úvod}
+\label{chap:intro}
+
+Tato kapitola ukazuje nejčastěji používané prvky. Smažte ji a pište vlastní text.
+Jednopísmenné předložky a spojky (k, s, v, z, o, u, a, i) není nutné vázat vlnkou,
+třída to udělá sama.
+
+\section{Citace}
+
+Na zdroje se odkazuje příkazem \verb|\cite|, například~\cite{latexproject} nebo
+s uvedením stránky \cite[s.~12]{knuth1984}. Seznam literatury se vysází podle
+normy ČSN ISO~690\index{ČSN ISO 690}.
+
+\section{Obrázky a tabulky}
+
+Obrázky ukládejte do složky \texttt{figures}. Na obrázky a tabulky se odkazuje
+pomocí \verb|\ref|, například obrázek~\ref{fig:logo} a tabulka~\ref{tab:sample}.
+
+\begin{figure}
+  \includegraphics[width=0.25\textwidth]{ctu_logo_blue}
+  \caption{Logo ČVUT v Praze.}
+  \label{fig:logo}
+\end{figure}
+
+\begin{table}
+  \begin{tabular}{lr}
+    \toprule
+    Položka & Hodnota \\
+    \midrule
+    první & 1 \\
+    druhá & 2 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Ukázková tabulka.}
+  \label{tab:sample}
+\end{table}
+
+\section{Seznamy}
+
+\begin{itemize}
+  \item odrážka,
+  \item další odrážka.
+\end{itemize}
+
+\begin{enumerate}
+  \item první krok,
+  \item druhý krok.
+\end{enumerate}
+
+\section{Matematika}
+
+\begin{definition}
+Číslo $n \in \mathbb{N}$ je \emph{sudé}\index{sudé číslo}, jestliže $n = 2k$
+pro nějaké $k \in \mathbb{N}$.
+\end{definition}
+
+\begin{theorem}
+Pro každé $n \in \mathbb{N}$ platí
+\begin{equation}
+  \sum_{i=1}^{n} i = \frac{n(n+1)}{2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Indukcí podle~$n$.
+\end{proof}
+
+\section{Zdrojový kód}
+
+Krátký kód v textu: \inlinecode|print("Ahoj")|. Delší výpis:
+
+\begin{code}[language=Python]
+def průměr(čísla):
+    """Vrátí aritmetický průměr."""
+    return sum(čísla) / len(čísla)
+\end{code}

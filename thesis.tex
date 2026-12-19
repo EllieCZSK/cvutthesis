@@ -1,0 +1,51 @@
+% Main file of the thesis. Build it with:   latexmk          (LuaLaTeX)
+%                                     or:   latexmk -xelatex
+% Replace everything in < > with your own text.
+
+% PDF/A-2b, the archival format for uploading the thesis to KOS/DSpace.
+\DocumentMetadata{pdfstandard=a-2b}
+
+% Options: czech | english | slovak, second=<language of the 2nd abstract>, oneside
+\documentclass[czech]{cvutthesis}
+
+% Commands with two arguments take {main language}{second language}.
+\title{<Název práce>}{<Title of the Thesis>}
+% \subtitle{<Podtitul>}{<Subtitle>}
+\author{<Jméno Příjmení>}
+\thesistype{B}                    % B (bachelor), M (master), D (doctoral), or your own text
+\faculty{F3}                      % F1-F8, KU, CIIRC, MUVS, or your own text
+\department{<Katedra …>}{<Department of …>}
+\programme{<Studijní program>}{<Study programme>}
+\specialisation{<Specializace>}{<Specialisation>}
+\supervisor{<Ing. Jméno Příjmení, Ph.D.>}
+% \consultant{<Ing. Jméno Příjmení>}
+\keywords{<klíčové slovo>, <klíčové slovo>}{<keyword>, <keyword>}
+\submissiondate{1}{5}{2027}       % day, month, year (leave out for today)
+% \assignment{zadani.pdf}         % the official assignment exported from KOS
+
+\addbibresource{bibliography.bib}
+\input{front/acronyms}            % optional smart acronyms, see front/abbreviations.tex
+
+\begin{document}
+
+\maketitle                        % title page (+ assignment)
+\input{front/acknowledgements}
+\input{front/declaration}
+\input{front/abstract}
+\tableofcontents
+\listoffigures                    % delete if the thesis has no figures
+\listoftables                     % delete if the thesis has no tables
+\input{front/abbreviations}
+
+\mainmatter
+\input{chapters/introduction}
+\input{chapters/conclusion}
+
+\printbibliography
+
+\appendix
+\input{appendices/attachments}
+
+\printindex                       % only appears if you used \index{...}
+
+\end{document}
