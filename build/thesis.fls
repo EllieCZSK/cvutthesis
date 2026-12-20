@@ -120,6 +120,10 @@ INPUT d:/texlive/2026/texmf-dist/tex/generic/babel/luababel.def
 INPUT d:/texlive/2026/texmf-var/tex/generic/config/language.dat
 INPUT d:/texlive/2026/texmf-dist/tex/generic/babel/luababel.def
 INPUT d:/texlive/2026/texmf-dist/tex/generic/babel/locale/cs/babel-czech.tex
+INPUT d:/texlive/2026/texmf-dist/tex/generic/babel/locale/en/babel-english.tex
+INPUT d:/texlive/2026/texmf-dist/tex/generic/babel/locale/cs/babel-czech.tex
+INPUT d:/texlive/2026/texmf-dist/tex/generic/babel/locale/en/babel-en.ini
+INPUT d:/texlive/2026/texmf-dist/tex/generic/babel-english/english.ldf
 INPUT d:/texlive/2026/texmf-dist/tex/generic/babel/locale/cs/babel-cs.ini
 INPUT d:/texlive/2026/texmf-dist/tex/generic/babel-czech/czech.ldf
 INPUT d:/texlive/2026/texmf-dist/tex/generic/hyph-utf8/loadhyph/loadhyph-cs.tex
@@ -260,14 +264,14 @@ INPUT d:/texlive/2026/texmf-dist/tex/latex/acro/acro.sty
 INPUT d:/texlive/2026/texmf-dist/tex/latex/translations/translations.sty
 INPUT ./front/acronyms.tex
 INPUT ./build/thesis.aux
-INPUT d:/texlive/2026/texmf-dist/tex/generic/babel/locale/en/babel-english.tex
-INPUT d:/texlive/2026/texmf-dist/tex/generic/babel/locale/en/babel-en.ini
 OUTPUT build/thesis.aux
 INPUT d:/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 INPUT d:/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 INPUT d:/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 INPUT d:/texlive/2026/texmf-dist/tex/latex/pdflscape/pdflscape.sty
 INPUT d:/texlive/2026/texmf-dist/tex/latex/graphics/lscape.sty
+INPUT d:/texlive/2026/texmf-dist/tex/generic/babel/locale/en/babel-english.tex
+INPUT d:/texlive/2026/texmf-dist/tex/generic/babel/locale/en/babel-en.ini
 INPUT d:/texlive/2026/texmf-dist/tex/lualatex/piton/piton.lua
 INPUT d:/texlive/2026/texmf-dist/tex/latex/biblatex-iso690/czech-iso.lbx
 INPUT d:/texlive/2026/texmf-dist/tex/latex/biblatex/lbx/czech.lbx
@@ -279,6 +283,7 @@ OUTPUT build/thesis.bcf
 INPUT ./build/thesis.bbl
 INPUT ./build/thesis.bbl
 INPUT ./build/thesis.bbl
+INPUT d:/texlive/2026/texmf-dist/tex/latex/translations/translations-basic-dictionary-english.trsl
 OUTPUT build/thesis.pdf
 INPUT d:/texlive/2026/texmf-dist/tex/generic/colorprofiles/sRGB.icc
 INPUT ./ctu_logo_blue.pdf

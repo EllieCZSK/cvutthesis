@@ -49,6 +49,8 @@ Czech for English theses) and `oneside` for a one-sided PDF without blank pages.
 
 Commands with two arguments take `{main language}{second language}`:
 `\title`, `\subtitle`, `\department`, `\programme`, `\specialisation`, `\keywords`.
+The title page shows every field in both languages: the second one in grey underneath
+(names that are the same in both, like Czech and Slovak faculty names, appear once).
 The rest: `\author`, `\supervisor`, `\consultant`, `\thesistype{B|M|D}`,
 `\faculty{F1…F8|KU|CIIRC|MUVS}`, `\submissiondate{day}{month}{year}`,
 `\assignment{zadani.pdf}` (the assignment PDF from KOS, inserted after the title page).

@@ -18,7 +18,7 @@
 %%% OPTIONS ---------------------------------------------------------------------
 
 \def\cvut@main{czech}
-\let\cvut@second\relax
+\let\cvut@second\@empty
 \DeclareKeys[cvut]{
   czech.code   = \def\cvut@main{czech},
   english.code = \def\cvut@main{english},
@@ -27,7 +27,7 @@
 }
 \DeclareUnknownKeyHandler[cvut]{\PassOptionsToClass{#1}{book}}
 \ProcessKeyOptions[cvut]
-\ifx\cvut@second\relax
+\ifx\cvut@second\@empty % not given (a .store key starts out empty)
   \def\cvut@second{english}
   \def\@tempa{english}\ifx\cvut@main\@tempa \def\cvut@second{czech}\fi
 \fi
@@ -119,6 +119,7 @@
 \newcommand\submissiondate[3]{%
   \xdef\cvut@day{\number#1}\xdef\cvut@month{\number#2}\xdef\cvut@year{\number#3}}
 
+\let\cvut@title@second\@empty
 \let\cvut@subtitle\@empty \let\cvut@subtitle@second\@empty
 \let\cvut@department\@empty \let\cvut@department@second\@empty
 \let\cvut@programme\@empty \let\cvut@programme@second\@empty
@@ -352,6 +353,23 @@
 \AtBeginDocument{\hypersetup{pdftitle={\@title}, pdfauthor={\@author},
   pdfsubject={\cvut@typename}, pdfkeywords={\cvut@keywords}}}
 
+% Greek letters in headings ($\Delta V$) as plain text in PDF bookmarks; without this,
+% unicode-math + hyperref stop with "Improper alphabetic constant" (TeX Live 2026).
+% Other math symbols in headings still need \texorpdfstring{$...$}{text}.
+\pdfstringdefDisableCommands{%
+  \def\alpha{α}\def\beta{β}\def\gamma{γ}\def\delta{δ}\def\epsilon{ϵ}%
+  \def\varepsilon{ε}\def\zeta{ζ}\def\eta{η}\def\theta{θ}\def\vartheta{ϑ}%
+  \def\iota{ι}\def\kappa{κ}\def\lambda{λ}\def\mu{μ}\def\nu{ν}\def\xi{ξ}%
+  \def\pi{π}\def\varpi{ϖ}\def\rho{ρ}\def\varrho{ϱ}\def\sigma{σ}\def\varsigma{ς}%
+  \def\tau{τ}\def\upsilon{υ}\def\phi{ϕ}\def\varphi{φ}\def\chi{χ}\def\psi{ψ}%
+  \def\omega{ω}\def\Gamma{Γ}\def\Delta{Δ}\def\Theta{Θ}\def\Lambda{Λ}\def\Xi{Ξ}%
+  \def\Pi{Π}\def\Sigma{Σ}\def\Upsilon{Υ}\def\Phi{Φ}\def\Psi{Ψ}\def\Omega{Ω}}
+% hyperref drops the $ signs from bookmarks, which is what we want: don't warn about it
+\let\cvut@catcodewarning\HyPsd@CatcodeWarning
+\def\cvut@mathshift{math shift}
+\def\HyPsd@CatcodeWarning#1{%
+  \def\@tempa{#1}\ifx\@tempa\cvut@mathshift\else\cvut@catcodewarning{#1}\fi}
+
 %%% ABBREVIATIONS --------------------------------------------------------------
 % Either a plain list:  \begin{abbreviations} CPU & Central Processing Unit \\ \end{abbreviations}
 % or smart acronyms:    \DeclareAcronym in front/acronyms.tex, \ac{...} in text, \printacronyms
@@ -386,8 +404,24 @@
     \cvut@title@second\ifx\cvut@subtitle@second\@empty\else\ -- \cvut@subtitle@second\fi\par}%
   \end{otherlanguage}}
 
-\newcommand\cvut@titlerow[2]{%
-  \ifx#2\@empty\else \textcolor{cvutgray}{#1} & #2 \\ \fi}
+% Title page: every field in the main language, with the second language below it in grey.
+% \cvut@insecond{text}: text set in the second language (its strings and hyphenation)
+\newcommand\cvut@insecond[1]{{\color{cvutgray}\foreignlanguage{\cvut@second}{#1}}}
+% \cvut@ifset\macro{code}: code only if \macro is not empty (fields given by the user)
+\newcommand\cvut@ifset[1]{%
+  \ifx#1\@empty\expandafter\@gobble\else\expandafter\@firstofone\fi}
+% \cvut@ifdiffers{class text}{code}: code only if the text reads differently in the
+% second language (Czech and Slovak share the faculty names, for example)
+\newcommand\cvut@ifdiffers[1]{%
+  \begingroup
+    \protected@edef\@tempa{#1}\edef\languagename{\cvut@second}\protected@edef\@tempb{#1}%
+  \expandafter\endgroup\ifx\@tempa\@tempb\expandafter\@gobble\else\expandafter\@firstofone\fi}
+% \cvut@titlerow{label}{\main value}{\second value or \@empty}: two table rows
+\newcommand\cvut@titlerow[3]{%
+  \cvut@ifset#2{%
+    \textcolor{cvutgray}{#1} & #2 \\
+    \small\cvut@ifdiffers{#1}{\cvut@insecond{#1}} &
+    \small\cvut@ifset#3{\cvut@insecond{#3}} \\[1.5mm]}}
 
 \newcommand\cvut@titlepage{%
   \thispagestyle{empty}%
@@ -396,29 +430,38 @@
   \begin{tabular}{@{}l@{\hspace{5mm}}l@{}}
     \raisebox{-.5\height}{\includegraphics[height=18mm]{ctu_logo_blue}} &
     \begin{tabular}{@{}l@{}}
-      \textbf{\cvutname{university}}\\[1mm]
-      \color{cvutblue}\cvut@facultyname\\
+      \textbf{\cvutname{university}}%
+        \cvut@ifdiffers{\cvutname{university}}{\\\cvut@insecond{\cvutname{university}}}\\[1mm]
+      \textcolor{cvutblue}{\cvut@facultyname}%
+        \cvut@ifdiffers{\cvut@facultyname}{\\\cvut@insecond{\cvut@facultyname}}\\
       \cvut@department
+        \cvut@ifset\cvut@department@second{\\\cvut@insecond{\cvut@department@second}}
     \end{tabular}
   \end{tabular}\par
   \vfill
-  {\color{cvutblue}\large\cvut@typename\par}
+  {\large\textcolor{cvutblue}{\cvut@typename}%
+    \cvut@ifdiffers{\cvut@typename}{\enspace\cvut@insecond{/\enspace\cvut@typename}}\par}
   \vspace{5mm}
   {\bfseries\fontsize{28}{34}\selectfont\@title\par}
-  \ifx\cvut@subtitle\@empty\else\vspace{4mm}{\Large\cvut@subtitle\par}\fi
+  \cvut@ifset\cvut@subtitle{\vspace{3mm}{\Large\cvut@subtitle\par}}
+  \cvut@ifset\cvut@title@second{%
+    \vspace{5mm}{\fontsize{18}{23}\selectfont\cvut@insecond{\cvut@title@second}\par}}
+  \cvut@ifset\cvut@subtitle@second{\vspace{2mm}{\large\cvut@insecond{\cvut@subtitle@second}\par}}
   \vspace{12mm}
   {\Large\@author\par}
   \vfill\vfill
   {\color{cvutblue}\rule{\linewidth}{0.5pt}\par}
   \vspace{4mm}
   \begin{tabular}{@{}l@{\hspace{5mm}}l@{}}
-    \cvut@titlerow{\cvut@supervisorname}{\cvut@supervisor}
-    \cvut@titlerow{\cvutname{consultant}}{\cvut@consultant}
-    \cvut@titlerow{\cvutname{programme}}{\cvut@programme}
-    \cvut@titlerow{\cvutname{specialisation}}{\cvut@specialisation}
+    \cvut@titlerow{\cvut@supervisorname}\cvut@supervisor\@empty
+    \cvut@titlerow{\cvutname{consultant}}\cvut@consultant\@empty
+    \cvut@titlerow{\cvutname{programme}}\cvut@programme\cvut@programme@second
+    \cvut@titlerow{\cvutname{specialisation}}\cvut@specialisation\cvut@specialisation@second
   \end{tabular}\par
-  \vspace{6mm}
-  \cvutname{city}, \cvutname{month\cvut@month}~\cvut@year\par
+  \vspace{4mm}
+  \cvutname{city}, \cvutname{month\cvut@month}~\cvut@year
+  \cvut@ifdiffers{\cvutname{city}, \cvutname{month\cvut@month}}%
+    {\\\cvut@insecond{\cvutname{city}, \cvutname{month\cvut@month}~\cvut@year}}\par
   \endgroup
   \cleardoublepage}
 

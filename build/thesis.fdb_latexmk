@@ -1,12 +1,12 @@
 # Fdb version 4
-["biber build/thesis"] 1797689945.78364 "build/thesis.bcf" "build/thesis.bbl" "build/thesis" 1797689964.73621 0
+["biber build/thesis"] 1797770419.56835 "build/thesis.bcf" "build/thesis.bbl" "build/thesis" 1797770458.58958 0
   "bibliography.bib" 1797687728 474 fbc1962a5532372eebc4f6ae6ac0680c ""
-  "build/thesis.bcf" 1797689964 108580 ef8028780fd61e01c256d0b173ecd677 "lualatex"
+  "build/thesis.bcf" 1797770457 108580 ef8028780fd61e01c256d0b173ecd677 "lualatex"
   (generated)
   "build/thesis.bbl"
   "build/thesis.blg"
   (rewritten before read)
-["lualatex"] 1797689959.09135 "thesis.tex" "thesis.pdf" "thesis" 1797689964.73712 0
+["lualatex"] 1797770449.14455 "thesis.tex" "thesis.pdf" "thesis" 1797770458.59108 0
   "D:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/libertinusmath-regular.luc" 1797687774 676855 36372d847d7a88d0db615a0db0c7eaf7 ""
   "D:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/libertinusserif-italic.luc" 1797687773 360962 6c595b0b0ecde453d69ec447a6d3b04a ""
   "D:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/libertinusserif-regular.luc" 1797687772 403636 3f67a117a4ac0eb52654b9ca6ae773df ""
@@ -18,23 +18,23 @@
   "D:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/sourcecodepro-regularit.luc" 1797687774 159876 0a900780ca972feb6e997ccf18a534eb ""
   "D:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/sourcecodepro-semibold.luc" 1797687774 192697 33f5a0f3f5be61c112b8a268f928014c ""
   "D:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/sourcecodepro-semiboldit.luc" 1797687774 160128 cf4cbed9bee0a782d5669d7bb6f9002e ""
-  "D:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/technika-bold.luc" 1797688613 219194 00e0c0f2740424e4f77b391956913624 ""
-  "D:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/technika-bolditalic.luc" 1797688613 222101 8fb35695d838196261b298933b7e8938 ""
-  "D:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/technika-italic.luc" 1797688613 290390 22c54ec189abceda1e4d4e24f6802e60 ""
-  "D:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/technika-regular.luc" 1797688612 288616 671eb292dc0e1ff21ea9826bb61fb4b8 ""
+  "D:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/technika-bold.luc" 1797770412 219194 00e0c0f2740424e4f77b391956913624 ""
+  "D:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/technika-bolditalic.luc" 1797770413 222101 8fb35695d838196261b298933b7e8938 ""
+  "D:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/technika-italic.luc" 1797770413 290390 22c54ec189abceda1e4d4e24f6802e60 ""
+  "D:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/technika-regular.luc" 1797770412 288616 671eb292dc0e1ff21ea9826bb61fb4b8 ""
   "D:/texlive/2026/texmf-var/luatex-cache/generic/names/luaotfload-names.luc.gz" 1790842769 396699 8eb537e68e8af6d55869d09eeddc6132 ""
   "appendices/attachments.tex" 1797687728 106 5b315ab21a90b4cb7753305250095024 ""
-  "build/thesis.aux" 1797689963 7060 e289c6984408028b2cbb914e90a44fe7 "lualatex"
-  "build/thesis.bbl" 1797689947 3011 34e8e9c04d6200aa5788c7d0a3bba311 "biber build/thesis"
-  "build/thesis.ind" 1797689945 148 f41f51b176ba5957c2560b3b42127cf6 "makeindex build/thesis.idx"
-  "build/thesis.lof" 1797689964 740 91125239586c9858cabb2a623257619c "lualatex"
-  "build/thesis.lot" 1797689964 738 befb732408ce3e3a1f3a71c2eef94bc0 "lualatex"
-  "build/thesis.run.xml" 1797689964 2558 3caf226cdaa57a4c2eea4f18ed8e99bf "lualatex"
-  "build/thesis.toc" 1797689964 1118 42b4a17a5877931b65d0d1de7cb44a74 "lualatex"
+  "build/thesis.aux" 1797770457 6992 d5de9a6b5a6fa487567c6bf11de7754d "lualatex"
+  "build/thesis.bbl" 1797770429 3011 34e8e9c04d6200aa5788c7d0a3bba311 "biber build/thesis"
+  "build/thesis.ind" 1797770419 148 f41f51b176ba5957c2560b3b42127cf6 "makeindex build/thesis.idx"
+  "build/thesis.lof" 1797770457 740 91125239586c9858cabb2a623257619c "lualatex"
+  "build/thesis.lot" 1797770457 738 befb732408ce3e3a1f3a71c2eef94bc0 "lualatex"
+  "build/thesis.run.xml" 1797770457 2558 3caf226cdaa57a4c2eea4f18ed8e99bf "lualatex"
+  "build/thesis.toc" 1797770457 1118 42b4a17a5877931b65d0d1de7cb44a74 "lualatex"
   "chapters/conclusion.tex" 1797687727 49 baae602616049cb3bc335b45cd0bfd1a ""
   "chapters/introduction.tex" 1797687736 1798 2353378b7bc8446ce6934bb195f29d38 ""
   "ctu_logo_blue.pdf" 1797688751 45802 d1d852e2aaa9fbd090a57885f0926e52 ""
-  "cvutthesis.cls" 1797688707 21159 7e9901ef9cd8550d260de4d81ef55100 ""
+  "cvutthesis.cls" 1797770406 23703 af2c37dba80a11bb851305bb82ab2afc ""
   "d:/texlive/2026/texmf-dist/fonts/opentype/adobe/sourcecodepro/SourceCodePro-Regular.otf" 1790801348 131128 fcb8a986a3bd04e85dc5276ef9fc3e28 ""
   "d:/texlive/2026/texmf-dist/fonts/opentype/adobe/sourcecodepro/SourceCodePro-Semibold.otf" 1790801348 131608 4736a55d285b8ad657597f8d42b3689f ""
   "d:/texlive/2026/texmf-dist/fonts/opentype/public/libertinus-fonts/LibertinusMath-Regular.otf" 1790793427 588848 b0f99de4e646f4400d959bfd7f565005 ""
@@ -46,6 +46,7 @@
   "d:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmmi8.tfm" 1790785858 1520 eccf95517727cb11801f4f1aee3a21b4 ""
   "d:/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii" 1790796436 71627 94eb9990bed73c364d7f53f960cc8c5b ""
   "d:/texlive/2026/texmf-dist/tex/generic/babel-czech/czech.ldf" 1790784411 15910 20b36fee6c6cdcfa90232891da7a9f34 ""
+  "d:/texlive/2026/texmf-dist/tex/generic/babel-english/english.ldf" 1790784415 7008 9ff5fdcc865b01beca2b0fe4a46231d4 ""
   "d:/texlive/2026/texmf-dist/tex/generic/babel/babel.sty" 1790784398 152279 03eaa600f6ca7c5ba1cb6e93c1142352 ""
   "d:/texlive/2026/texmf-dist/tex/generic/babel/locale/cs/babel-cs.ini" 1790784398 4573 66a2b043a20dbbe36f7c72844384086f ""
   "d:/texlive/2026/texmf-dist/tex/generic/babel/locale/cs/babel-czech.tex" 1790784398 372 c7568ddcbdc696082db4d13e860e7448 ""
@@ -212,6 +213,7 @@
   "d:/texlive/2026/texmf-dist/tex/latex/tools/calc.sty" 1790802801 10374 6789dee941e798d7dec57bf0589f67f6 ""
   "d:/texlive/2026/texmf-dist/tex/latex/tools/longtable.sty" 1790802801 16761 72eba725e75c70a71d7559a1c5f9dcd5 ""
   "d:/texlive/2026/texmf-dist/tex/latex/tools/multicol.sty" 1790802801 33142 9bb42b20c3b9f997e4af4ea629c919b6 ""
+  "d:/texlive/2026/texmf-dist/tex/latex/translations/translations-basic-dictionary-english.trsl" 1790802887 5588 0c1628daf15f4411ff1f463114c634a3 ""
   "d:/texlive/2026/texmf-dist/tex/latex/translations/translations.sty" 1790802887 44247 2188b95d0ee74e31eca4d316263c58a7 ""
   "d:/texlive/2026/texmf-dist/tex/latex/transparent/transparent.sty" 1790802891 1797 4ef4500488e0ea48fd76f41e2a351a2e ""
   "d:/texlive/2026/texmf-dist/tex/latex/unicode-math/unicode-math-luatex.sty" 1790803299 132734 581741622246f2362a0cc3396d0d2fa4 ""
@@ -303,8 +305,8 @@
   "build/thesis.toc"
   "thesis.pdf"
   (rewritten before read)
-["makeindex build/thesis.idx"] 1797689945.39916 "build/thesis.idx" "build/thesis.ind" "build/thesis" 1797689964.73558 0
-  "build/thesis.idx" 1797689964 79 7bd16ad09906d0ab2036a9e3061fe64f "lualatex"
+["makeindex build/thesis.idx"] 1797770418.86015 "build/thesis.idx" "build/thesis.ind" "build/thesis" 1797770458.58817 0
+  "build/thesis.idx" 1797770457 79 7bd16ad09906d0ab2036a9e3061fe64f "lualatex"
   (generated)
   "build/thesis.ilg"
   "build/thesis.ind"
